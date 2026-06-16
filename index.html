@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 9 Science: Mendel's Discovery - Midterm Examination</title>
+    <style>
+        /* Stylistic Academic Theme */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #eef7ee; /* Soft mint background */
+            color: #2c3e2c;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #1a4a24; /* Deep academic green */
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 5px solid #d4af37; /* Gold accent */
+        }
+        header h1 { margin: 0; font-size: 28px; text-transform: uppercase; letter-spacing: 1px; }
+        header p { margin: 8px 0 0; font-size: 16px; font-style: italic; opacity: 0.9; }
+        
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        /* Timer UI */
+        .timer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1a4a24;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 100;
+            padding-top: 10px;
+        }
+        .timer { font-size: 24px; font-weight: bold; color: #b30000; }
+        
+        /* Sections & Questions */
+        .section-title {
+            color: #1a4a24;
+            font-size: 22px;
+            border-bottom: 1px solid #d4af37;
+            padding-bottom: 5px;
+            margin: 40px 0 20px;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            background-color: #fafdfa;
+            position: relative;
+        }
+        .question-text { font-weight: bold; font-size: 17px; margin-bottom: 15px; }
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .options label:hover { background-color: #e0f0e0; }
+        
+        /* Visuals & Tables */
+        .visual-box {
+            margin: 15px 0;
+            padding: 15px;
+            background: #fff;
+            border: 2px dashed #1a4a24;
+            border-radius: 4px;
+            text-align: center;
+            overflow-x: auto;
+        }
+        table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            width: 80%;
+            background-color: white;
+        }
+        th, td { border: 1px solid #1a4a24; padding: 10px; text-align: center; }
+        th { background-color: #1a4a24; color: white; }
+        
+        /* Buttons & AI Tutor */
+        .ai-tutor-btn {
+            background-color: #d4af37;
+            color: #1a4a24;
+            border: none;
+            padding: 6px 12px;
+            font-size: 14px;
+            font-weight: bold;
+            font-family: 'Times New Roman', serif;
+            cursor: pointer;
+            border-radius: 4px;
+            float: right;
+            transition: 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .ai-tutor-btn:hover { background-color: #e6c555; }
+        .hint-box {
+            display: none;
+            background-color: #fff8e1;
+            color: #856404;
+            padding: 12px;
+            border-left: 5px solid #d4af37;
+            margin-top: 15px;
+            font-style: italic;
+            font-size: 15px;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: #1a4a24;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 20px;
+            font-family: 'Times New Roman', serif;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-top: 40px;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { background-color: #113318; }
+        
+        /* Report UI */
+        #results-dashboard { display: none; margin-top: 40px; }
+        .report-header { background: #1a4a24; color: white; padding: 20px; text-align: center; border-radius: 6px 6px 0 0; }
+        .report-body { border: 1px solid #1a4a24; padding: 30px; background: white; }
+        .export-btn {
+            background-color: #2b5cb3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        .incorrect-item { color: #b30000; margin-top: 5px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Module 2: Mendel's Discovery & Heredity</h1>
+    <p>Grade 9 Science (Bilingual Program) • Phitsanulok</p>
+</header>
+
+<div class="container" id="exam-container">
+    <div class="timer-container">
+        <div><strong>Student Assessment Portal</strong></div>
+        <div class="timer" id="timer-display">Time Remaining: 30:00</div>
+    </div>
+
+    <form id="quiz-form">
+        <div id="quiz-content"></div>
+        <button type="button" class="submit-btn" onclick="submitExam()">Submit Examination</button>
+    </form>
+</div>
+
+<div class="container" id="results-dashboard">
+    <div id="exportable-report">
+        <div class="report-header">
+            <h2>Official Grading Report</h2>
+            <p>Module 2: Heredity & Genetics</p>
+        </div>
+        <div class="report-body" id="report-details">
+            </div>
+    </div>
+    <button class="export-btn" onclick="exportToWord()">Download Word Document (.doc)</button>
+    <button class="export-btn" style="background-color: #1a4a24;" onclick="location.reload()">Retake Exam</button>
+</div>
+
+<script>
+    // --- STANDALONE KNOWLEDGE BASE: 40 MCQs ---
+    const quizData = [
+        // SECTION 1: KNOWLEDGE & COMPREHENSION (Recall & Terminology)
+        { id: 1, section: "Section 1: Knowledge & Comprehension", text: "Who is universally recognized as the father of genetics?", options: ["A) Charles Darwin", "B) Gregor Mendel", "C) Albert Einstein", "D) Isaac Newton"], correct: 1, hint: "Recall the 19th-century Austrian monk who conducted experiments in his garden." },
+        { id: 2, section: "Section 1: Knowledge & Comprehension", text: "What is the scientific definition of 'Heredity' (การถ่ายทอดทางพันธุกรรม)?", options: ["A) The mutation of cells over time", "B) The study of environmental impacts on plants", "C) The passing of traits from parents to offspring", "D) The process of cellular respiration"], correct: 2, hint: "Look at the root of the word. It involves transferring something from one generation to the next." },
+        { id: 3, section: "Section 1: Knowledge & Comprehension", text: "Which organism did Mendel use for his controlled breeding experiments?", options: ["A) Fruit flies", "B) Mice", "C) Pea plants", "D) E. coli bacteria"], correct: 2, hint: "This organism has easily observable traits like pod color and flower color." },
+        { id: 4, section: "Section 1: Knowledge & Comprehension", text: "What is a 'true-breeding' (พันธุ์แท้) plant?", options: ["A) A plant that naturally mutates every generation", "B) A plant that always produces offspring with traits matching the parent", "C) A plant crossed with a different species", "D) A plant that cannot reproduce"], correct: 1, hint: "If a plant is 'true' to its breed, what happens to its traits over many generations?" },
+        { id: 5, section: "Section 1: Knowledge & Comprehension", text: "How is 'Phenotype' (ฟีโนไทป์) best defined?", options: ["A) The alleles on a chromosome", "B) How a trait appears or is expressed physically", "C) A genetic mutation", "D) The process of pollination"], correct: 1, hint: "Think of the 'Ph' in this word as standing for 'Physical appearance'." },
+        { id: 6, section: "Section 1: Knowledge & Comprehension", text: "What does the term 'Genotype' (จีโนไทป์) refer to?", options: ["A) The physical color of a flower", "B) The geographical origin of a plant", "C) The alleles of all the genes on an organism's chromosomes", "D) The environment's effect on a trait"], correct: 2, hint: "This term relates to the internal genetic code (the letters like PP, Pp, pp)." },
+        { id: 7, section: "Section 1: Knowledge & Comprehension", text: "A genetic factor that blocks another genetic factor is called a:", options: ["A) Recessive Trait", "B) Dominant Trait", "C) Hybrid Trait", "D) Homozygous Trait"], correct: 1, hint: "If something is 'overpowering' or 'taking charge', what do we call it?" },
+        { id: 8, section: "Section 1: Knowledge & Comprehension", text: "What defines a 'Heterozygous' (เฮเทอโรไซกัส) genotype?", options: ["A) Two identical alleles (e.g., PP)", "B) No alleles for a trait", "C) Two different alleles of a gene (e.g., Pp)", "D) Three alleles for a gene"], correct: 2, hint: "The prefix 'hetero-' means 'different'." },
+        { id: 9, section: "Section 1: Knowledge & Comprehension", text: "Which of the following represents a Homozygous (โฮโมไซกัส) recessive genotype?", options: ["A) PP", "B) Pp", "C) pP", "D) pp"], correct: 3, hint: "Homozygous means the letters must be the same. Recessive means they must be lowercase." },
+        { id: 10, section: "Section 1: Knowledge & Comprehension", text: "Self-pollination occurs when:", options: ["A) A farmer transfers pollen between two different plants", "B) Pollen is transferred naturally within a single plant", "C) Wind blows pollen across a field to a new species", "D) Insects eat the pollen"], correct: 1, hint: "The prefix 'Self-' implies the action happens entirely internally to one individual." },
+
+        // SECTION 2: APPLICATION & ANALYSIS (Data & Visuals)
+        { id: 11, section: "Section 2: Application & Analysis", text: "Review the egg production data below. If a farmer wants to increase yield, which hen should be selectively bred?<br><div class='visual-box'><b>Egg Production per Year</b><br>Hen A: 180 | Hen B: 280 | Hen C: 230</div>", options: ["A) Hen A", "B) Hen B", "C) Hen C", "D) Any hen will yield the same result"], correct: 1, hint: "Selective breeding aims for the highest desired trait. Which number is highest?" },
+        { id: 12, section: "Section 2: Application & Analysis", text: "Analyze the first step of Mendel's cross-pollination experiment. Why did he remove the stamens from the purple flower?", options: ["A) To make the flower grow faster", "B) To prevent the purple flower from self-pollinating", "C) To change the flower's color to white", "D) To attract more bees"], correct: 1, hint: "The stamen is the male part. If it's removed, the flower can only receive pollen from an outside source." },
+        { id: 13, section: "Section 2: Application & Analysis", text: "When Mendel crossed true-breeding green-pod plants with true-breeding yellow-pod plants, all offspring had green pods. What does this analyze about the yellow trait?", options: ["A) The yellow trait blended with the green trait", "B) The yellow trait became the dominant allele", "C) The yellow trait was recessive and hidden in the hybrid offspring", "D) The yellow trait mutated into a new color"], correct: 2, hint: "If a trait disappears in the first generation but the gene is still there, it must be 'blocked'." },
+        { id: 14, section: "Section 2: Application & Analysis", text: "Examine this Punnett Square for a cross between Pp and Pp. What belongs in the bottom-right cell?<br><div class='visual-box'><table><tr><th></th><th>P</th><th>p</th></tr><tr><th>P</th><td>PP</td><td>Pp</td></tr><tr><th>p</th><td>Pp</td><td><b>?</b></td></tr></table></div>", options: ["A) PP", "B) Pp", "C) pp", "D) pP"], correct: 2, hint: "Look at the column header and the row header for that specific empty box. Combine the two lowercase letters." },
+        { id: 15, section: "Section 2: Application & Analysis", text: "Based on the Punnett square in the previous question, what is the probability of an offspring having white flowers (recessive)?", options: ["A) 100%", "B) 75%", "C) 50%", "D) 25%"], correct: 3, hint: "How many boxes out of the 4 contain the 'pp' genotype?" },
+        { id: 16, section: "Section 2: Application & Analysis", text: "Which genotype ratio correctly corresponds to the heterozygous cross (Pp x Pp)?", options: ["A) 3:1", "B) 1:2:1", "C) 4:0", "D) 2:2"], correct: 1, hint: "Count the unique genetic combinations. There is 1 pure dominant, 2 hybrids, and 1 pure recessive." },
+        { id: 17, section: "Section 2: Application & Analysis", text: "Which phenotype ratio correctly corresponds to the heterozygous cross (Pp x Pp) where P is purple and p is white?", options: ["A) 3 purple : 1 white", "B) 1 purple : 3 white", "C) 2 purple : 2 white", "D) 4 purple : 0 white"], correct: 0, hint: "Any box with at least one capital 'P' will appear purple. How many is that?" },
+        { id: 18, section: "Section 2: Application & Analysis", text: "A trait table shows 'Dimples' as dominant over 'No dimples'. If a person is heterozygous for this trait, what is their phenotype?", options: ["A) No dimples", "B) Dimples", "C) Half dimples", "D) Cannot be determined"], correct: 1, hint: "Heterozygous means having one dominant and one recessive allele. Which one wins the physical appearance battle?" },
+        { id: 19, section: "Section 2: Application & Analysis", text: "If a human trait table shows 'Straight hairline' is a recessive trait, what must an individual's genotype be to express a straight hairline?", options: ["A) Homozygous dominant", "B) Heterozygous", "C) Homozygous recessive", "D) Polygenic"], correct: 2, hint: "Recessive traits can only be physically seen if there are NO dominant alleles present to block them." },
+        { id: 20, section: "Section 2: Application & Analysis", text: "Analyze the sequence of Mendel's cross-pollination: 1. Remove stamens, 2. Transfer pollen, 3. ______. What is step 3?", options: ["A) Boil the peas", "B) Grow and plant the peas to observe traits", "C) Extract the DNA in a lab", "D) Discard the recessive plants"], correct: 1, hint: "After pollination occurs, you must wait for the next generation to mature to see the results." },
+
+        // SECTION 3: USE OF ENGLISH & LOGICAL DEDUCTION (Contextual Logic)
+        { id: 21, section: "Section 3: Use of English & Logical Deduction", text: "Complete the sentence: Because Mendel controlled the pollination process by hand, he was able to ________ exactly how each trait passed to the next generation.", options: ["A) forget", "B) hypothesize", "C) track and record", "D) randomly guess"], correct: 2, hint: "Scientific experiments rely on careful observation and data collection." },
+        { id: 22, section: "Section 3: Use of English & Logical Deduction", text: "Select the word that correctly fits both blanks: A ________-breeding plant always produces offspring with the same traits; this makes it a ________ representation of that specific trait.", options: ["A) true / true", "B) cross / false", "C) hybrid / pure", "D) self / mixed"], correct: 0, hint: "The term used for a purebred plant in Lesson 3 is ____-breeding." },
+        { id: 23, section: "Section 3: Use of English & Logical Deduction", text: "If 'hetero-' means different and 'homo-' means same, logical deduction states that an organism with alleles 'Bb' is:", options: ["A) Homozygous", "B) Heterozygous", "C) Homogeneous", "D) Heterogeneous"], correct: 1, hint: "Apply the prefix definitions to the combination of a capital and lowercase letter." },
+        { id: 24, section: "Section 3: Use of English & Logical Deduction", text: "In genetics terminology, the word 'Carrier' is logically synonymous with which genotype status?", options: ["A) Homozygous Dominant", "B) Homozygous Recessive", "C) Heterozygous", "D) Phenotypic"], correct: 2, hint: "A carrier 'holds' a hidden recessive trait without showing it. What genotype contains a hidden lowercase letter?" },
+        { id: 25, section: "Section 3: Use of English & Logical Deduction", text: "Which set of terms represents an accurate antonym pair in genetics?", options: ["A) Genotype / Phenotype", "B) Dominant / Recessive", "C) Heredity / Genetics", "D) Pollen / Pistil"], correct: 1, hint: "Which two words represent opposite states of genetic expression (one blocks, one is blocked)?" },
+        { id: 26, section: "Section 3: Use of English & Logical Deduction", text: "Identify the logical error in this statement: 'The offspring's phenotype was Pp, resulting in purple flowers.'", options: ["A) Purple flowers are recessive", "B) Pp is a genotype, not a phenotype", "C) Pp produces white flowers", "D) There is no logical error"], correct: 1, hint: "Are the letters (Pp) the physical appearance or the genetic code?" },
+        { id: 27, section: "Section 3: Use of English & Logical Deduction", text: "Complete the analogy -> Genotype : Code :: Phenotype : ________", options: ["A) Allele", "B) Number", "C) Physical Appearance", "D) Pollination"], correct: 2, hint: "If a genotype is the hidden blueprint, what is the phenotype?" },
+        { id: 28, section: "Section 3: Use of English & Logical Deduction", text: "Why did the 'hybrid' offspring of Mendel's green and yellow pods only show green?", options: ["A) Because green is the dominant factor", "B) Because the yellow genes evaporated", "C) Because green is a mixture of yellow and blue", "D) Because plants cannot be yellow"], correct: 0, hint: "Remember the rule of which trait 'blocks' the other in a heterozygous state." },
+        { id: 29, section: "Section 3: Use of English & Logical Deduction", text: "Translate the logic: 'การคัดเลือกพันธุ์' refers to breeding organisms based on:", options: ["A) Natural selection in the wild", "B) Desired traits chosen by humans", "C) Random mutations", "D) Artificial cloning"], correct: 1, hint: "Think back to the example of the farmer breeding the rooster with the hen that lays the most eggs." },
+        { id: 30, section: "Section 3: Use of English & Logical Deduction", text: "If two normal parents (Rr x Rr) have a child with a recessive condition (rr), we deduce that both parents must be:", options: ["A) Affected by the condition", "B) Homozygous", "C) Carriers of the recessive allele", "D) Immune to genetics"], correct: 2, hint: "Where did the child get the two 'r' alleles? They must have received one from each parent." },
+
+        // SECTION 4: EVALUATION & 21ST CENTURY SKILLS (Synthesis & Scenarios)
+        { id: 31, section: "Section 4: Evaluation & 21st Century Skills", text: "A modern agricultural engineer wants to create a drought-resistant crop. Using Mendel's principles, what is the most ethical and efficient first step?", options: ["A) Inject the plants with chemicals", "B) Selectively breed plants that naturally survive with less water", "C) Paint the leaves green to prevent burning", "D) Change the soil completely"], correct: 1, hint: "How did early farmers turn wolves into dogs? Apply that same logic to plant traits." },
+        { id: 32, section: "Section 4: Evaluation & 21st Century Skills", text: "Evaluate Mendel's experimental design. Why was 'counting and recording' thousands of peas essential to his discovery?", options: ["A) He wanted to sell them at the market", "B) Large sample sizes provide reliable mathematical ratios (like 3:1)", "C) Monks had strict quotas for farming", "D) He needed to feed his assistants"], correct: 1, hint: "In modern science data analytics, why is a large dataset better than a small one?" },
+        { id: 33, section: "Section 4: Evaluation & 21st Century Skills", text: "A dog breeder crosses two heterozygous dogs. What percentage of the puppies are predicted to be purebred (homozygous) for the dominant trait?", options: ["A) 100%", "B) 50%", "C) 25%", "D) 0%"], correct: 2, hint: "Visualize the 1:2:1 ratio. The '1' at the beginning represents the homozygous dominant. What is 1 out of 4 as a percentage?" },
+        { id: 34, section: "Section 4: Evaluation & 21st Century Skills", text: "How did Mendel's findings disprove the 'blending theory' of his time?", options: ["A) By showing purple and white flowers made light purple flowers", "B) By showing that recessive traits can reappear unblended in the second generation", "C) By proving all traits blend perfectly", "D) By inventing the microscope to look at DNA"], correct: 1, hint: "If a white flower trait disappears in generation 1, but comes back perfectly white in generation 2, did it blend?" },
+        { id: 35, section: "Section 4: Evaluation & 21st Century Skills", text: "If you were designing a computer simulation of Mendel's work, what is the most important variable to control to simulate 'cross-pollination' accurately?", options: ["A) Sunlight levels", "B) The transfer mechanism of pollen from plant A to plant B", "C) The amount of water", "D) The color of the virtual dirt"], correct: 1, hint: "Cross-pollination is defined by the specific movement of reproductive material between two distinct sources." },
+        { id: 36, section: "Section 4: Evaluation & 21st Century Skills", text: "In a medical context, why is understanding the 1:2:1 ratio important for genetic counselors?", options: ["A) It helps predict the probability of parents passing on genetic disorders", "B) It tells them what diet the parents should eat", "C) It cures the disease instantly", "D) It predicts the exact eye color of every child"], correct: 0, hint: "Genetic counselors deal with probabilities of inherited conditions, similar to the 'carrier' example in the lesson." },
+        { id: 37, section: "Section 4: Evaluation & 21st Century Skills", text: "Evaluate the following claim: 'A person's phenotype is determined solely by their genotype.' Is this fully accurate in modern science?", options: ["A) Yes, only genes matter", "B) No, the environment also interacts with the genotype to express the phenotype", "C) Yes, Mendel proved this", "D) No, phenotypes don't exist"], correct: 1, hint: "Think beyond the basic lesson. Does sunlight affect a plant's physical growth, even if it has tall genes?" },
+        { id: 38, section: "Section 4: Evaluation & 21st Century Skills", text: "A student crosses a white flower (pp) with a white flower (pp). What will the offspring phenotype ratio be?", options: ["A) 3 purple : 1 white", "B) All purple", "C) All white", "D) 1 purple : 2 pink : 1 white"], correct: 2, hint: "If there are zero dominant 'P' alleles in the entire cross, can a dominant trait appear?" },
+        { id: 39, section: "Section 4: Evaluation & 21st Century Skills", text: "Predict the outcome: If humans selectively bred wolves only for friendliness over hundreds of years, what is the likely phenotypic result?", options: ["A) Wolves that look identical but are mean", "B) A new breed resembling modern domestic dogs", "C) Wolves with wings", "D) Complete extinction of wolves"], correct: 1, hint: "Review the 'Selective Breeding' lesson comparing wolf ancestors to modern breeds." },
+        { id: 40, section: "Section 4: Evaluation & 21st Century Skills", text: "Why is Gregor Mendel considered a pioneer of 'Data Literacy' in biology before computers existed?", options: ["A) He used mathematics and statistical ratios to prove biological concepts", "B) He wrote computer code", "C) He predicted the internet", "D) He ignored numbers and focused on drawing"], correct: 0, hint: "Look at the 3:1 and 1:2:1 ratios. He was one of the first to apply math to biology." }
+    ];
+
+    let currentSection = "";
+    
+    // Render the quiz
+    function renderQuiz() {
+        const quizContainer = document.getElementById('quiz-content');
+        let html = '';
+        
+        quizData.forEach((q, index) => {
+            // Group by section
+            if (q.section !== currentSection) {
+                html += `<h3 class="section-title">${q.section}</h3>`;
+                currentSection = q.section;
+            }
+            
+            html += `
+            <div class="question-block" id="q-block-${index}">
+                <button type="button" class="ai-tutor-btn" onclick="toggleHint(${index})">💡 AI Tutor Hint</button>
+                <div class="question-text">${index + 1}. ${q.text}</div>
+                <div class="options">
+            `;
+            
+            q.options.forEach((opt, optIndex) => {
+                html += `
+                    <label>
+                        <input type="radio" name="q${index}" value="${optIndex}">
+                        ${opt}
+                    </label>
+                `;
+            });
+            
+            html += `
+                </div>
+                <div class="hint-box" id="hint-${index}"><strong>AI Tutor:</strong> ${q.hint}</div>
+            </div>`;
+        });
+        
+        quizContainer.innerHTML = html;
+    }
+
+    // AI Tutor Logic (Hints only)
+    function toggleHint(index) {
+        const hintBox = document.getElementById(`hint-${index}`);
+        if (hintBox.style.display === "block") {
+            hintBox.style.display = "none";
+        } else {
+            hintBox.style.display = "block";
+        }
+    }
+
+    // Timer Logic
+    let timeLeft = 1800; // 30 mins in seconds
+    const timerDisplay = document.getElementById('timer-display');
+    
+    const countdown = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+        if (seconds < 10) seconds = "0" + seconds;
+        
+        timerDisplay.innerHTML = `Time Remaining: ${minutes}:${seconds}`;
+        
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            alert("Time is up! Submitting your exam automatically.");
+            submitExam();
+        }
+    }, 1000);
+
+    // Grading & Reporting Logic
+    function submitExam() {
+        clearInterval(countdown);
+        let totalScore = 0;
+        let reportHTML = "<h3>Section Breakdown</h3><ul>";
+        
+        const sections = {};
+        
+        // Initialize sections
+        quizData.forEach(q => {
+            if (!sections[q.section]) {
+                sections[q.section] = { total: 0, correct: 0, wrongItems: [] };
+            }
+            sections[q.section].total++;
+        });
+
+        // Grade answers
+        quizData.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (selected && parseInt(selected.value) === q.correct) {
+                totalScore++;
+                sections[q.section].correct++;
+            } else {
+                let givenAns = selected ? q.options[selected.value] : "No Answer";
+                sections[q.section].wrongItems.push(`Q${index + 1}: Expected ${q.options[q.correct]} | You answered: ${givenAns}`);
+            }
+        });
+
+        const percentage = Math.round((totalScore / 40) * 100);
+        
+        let detailedReport = `<h3>Final Score: ${totalScore} / 40 (${percentage}%)</h3>`;
+        
+        for (const [secName, data] of Object.entries(sections)) {
+            detailedReport += `<div style="margin-top:20px;"><strong>${secName}</strong>: ${data.correct} / ${data.total}</div>`;
+            if (data.wrongItems.length > 0) {
+                detailedReport += `<div class="incorrect-item"><em>Items to review:</em><br> ` + data.wrongItems.join("<br>") + `</div>`;
+            }
+            detailedReport += `<hr style="border: 0.5px solid #e0e0e0; margin-top: 10px;">`;
+        }
+
+        document.getElementById('exam-container').style.display = 'none';
+        document.getElementById('results-dashboard').style.display = 'block';
+        document.getElementById('report-details').innerHTML = detailedReport;
+        window.scrollTo(0, 0);
+    }
+
+    // Export to Word Document Logic
+    function exportToWord() {
+        const reportContent = document.getElementById('exportable-report').innerHTML;
+        // Construct standard HTML for Word interpretation
+        const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Exam Report</title></head><body>";
+        const footer = "</body></html>";
+        const sourceHTML = header + reportContent + footer;
+        
+        const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(sourceHTML);
+        const fileDownload = document.createElement("a");
+        document.body.appendChild(fileDownload);
+        fileDownload.href = source;
+        fileDownload.download = 'Grade9_Science_Midterm_Report.doc';
+        fileDownload.click();
+        document.body.removeChild(fileDownload);
+    }
+
+    // Initialize UI on load
+    window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
